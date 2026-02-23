@@ -3,13 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FastCall</title>
+  <title>provod</title>
+  <meta name="theme-color" content="#0f0f0f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="provod">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: #0f0f0f;
+      background:
+        radial-gradient(900px 500px at 20% -5%, rgba(79, 195, 247, 0.09), transparent 60%),
+        radial-gradient(900px 600px at 85% 110%, rgba(124, 77, 255, 0.12), transparent 65%),
+        #0f0f0f;
       color: #e0e0e0;
       height: 100vh;
       display: flex;
@@ -23,43 +34,132 @@
       justify-content: center;
       height: 100vh;
       gap: 24px;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
     }
-
-    .landing h1 {
-      font-size: 48px;
-      font-weight: 700;
-      background: linear-gradient(135deg, #4fc3f7, #7c4dff);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .landing > * { position: relative; z-index: 2; }
+    .landing::before {
+      content: '';
+      position: absolute;
+      width: min(58vw, 560px);
+      height: min(58vw, 560px);
+      top: -28%;
+      left: -16%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(79, 195, 247, 0.22), rgba(79, 195, 247, 0) 68%);
+      filter: blur(8px);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .landing::after {
+      content: '';
+      position: absolute;
+      width: min(64vw, 620px);
+      height: min(64vw, 620px);
+      right: -20%;
+      bottom: -35%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124, 77, 255, 0.26), rgba(124, 77, 255, 0) 70%);
+      filter: blur(10px);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .landing-bg-copy {
+      position: absolute;
+      inset: 0 -8% 0 -8%;
+      z-index: 1;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0;
+      font-size: clamp(62px, min(10.2vw, 15.5vh), 148px);
+      font-weight: 900;
+      line-height: 0.82;
+      letter-spacing: -0.045em;
+      text-transform: uppercase;
+      user-select: none;
+      opacity: 1;
+      filter: none;
+    }
+    .landing-bg-copy span {
+      width: min(1040px, 88vw);
+      text-align: left;
+      white-space: nowrap;
+      color: rgba(168, 107, 48, 0.26);
+      text-shadow: 0 8px 28px rgba(0, 0, 0, 0.34);
+      opacity: 1;
+    }
+    .landing-bg-copy .mobile-only {
+      display: none;
+    }
+    .landing-bg-copy span:first-child,
+    .landing-bg-copy span:last-child {
+      color: rgba(168, 107, 48, 0.14);
+    }
+    .landing-bg-copy span:nth-child(2),
+    .landing-bg-copy span:nth-last-child(2) {
+      color: rgba(168, 107, 48, 0.2);
+    }
+    .landing-bg-copy .brand-line {
+      color: rgba(255, 150, 56, 0.92);
+      text-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.38),
+        0 0 26px rgba(255, 140, 40, 0.26);
     }
 
     .landing p {
-      color: #888;
+      color: #c2c7d2;
       font-size: 16px;
       max-width: 400px;
       text-align: center;
+      line-height: 1.45;
+    }
+
+    .landing-card {
+      width: min(680px, calc(100vw - 32px));
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: center;
+      padding: 22px;
+      margin-top: clamp(34px, 7.5vh, 96px);
+      border-radius: 18px;
+      border: 1px solid rgba(255, 165, 78, 0.28);
+      background:
+        radial-gradient(120% 140% at 18% 0%, rgba(255, 168, 82, 0.18), rgba(255, 168, 82, 0) 46%),
+        linear-gradient(165deg, rgba(36, 26, 18, 0.78), rgba(18, 16, 16, 0.82));
+      box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 188, 119, 0.2);
+      backdrop-filter: blur(6px);
     }
 
     .landing-actions {
       display: flex;
       gap: 12px;
       align-items: center;
+      width: 100%;
+      justify-content: center;
     }
 
     .landing-actions input {
       padding: 12px 16px;
       font-size: 16px;
-      border: 1px solid #333;
+      border: 1px solid rgba(202, 145, 88, 0.35);
       border-radius: 8px;
-      background: #1a1a1a;
+      background: rgba(20, 16, 14, 0.78);
       color: #fff;
-      width: 240px;
+      width: 260px;
       outline: none;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     .landing-actions input:focus {
-      border-color: #7c4dff;
+      border-color: #ff9d46;
+      box-shadow: 0 0 0 3px rgba(255, 157, 70, 0.2);
     }
 
     .btn {
@@ -69,26 +169,24 @@
       border: none;
       border-radius: 8px;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: all 0.18s ease;
     }
 
     .btn-primary {
-      background: #7c4dff;
-      color: #fff;
+      background: linear-gradient(135deg, #ff9f4f, #f0761f);
+      color: #17120d;
+      box-shadow: 0 6px 16px rgba(240, 118, 31, 0.35);
     }
-    .btn-primary:hover { background: #651fff; }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #ffad64, #ff812d);
+      transform: translateY(-1px);
+    }
 
     .btn-secondary {
       background: #2a2a2a;
       color: #e0e0e0;
     }
-    .btn-secondary:hover { background: #333; }
-
-    .btn-danger {
-      background: #d32f2f;
-      color: #fff;
-    }
-    .btn-danger:hover { background: #b71c1c; }
+    .btn-secondary:hover { background: #333; transform: translateY(-1px); }
 
     .call-view {
       display: none;
@@ -109,6 +207,14 @@
       padding: 12px 20px;
       background: #1a1a1a;
       border-bottom: 1px solid #222;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
     .topbar .room-id {
@@ -122,10 +228,51 @@
       cursor: pointer;
     }
 
+    .copy-link-btn {
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid #444;
+      border-radius: 6px;
+      background: #2a2a2a;
+      color: #e0e0e0;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .copy-link-btn:hover { background: #3a3a3a; border-color: #7c4dff; }
+    .copy-link-btn.copied { background: #4caf50; border-color: #4caf50; color: #fff; }
+
+    .device-select {
+      padding: 6px 8px;
+      font-size: 12px;
+      border: 1px solid #3a3a3a;
+      border-radius: 6px;
+      background: #222;
+      color: #e0e0e0;
+      max-width: 170px;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
     .topbar .latency {
       font-size: 13px;
       color: #4caf50;
     }
+
+    .topbar .quality-indicator {
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: #2a2a2a;
+    }
+    .quality-indicator.high { color: #4caf50; }
+    .quality-indicator.medium { color: #ff9800; }
+    .quality-indicator.low { color: #f44336; }
+    .quality-indicator.neutral { color: #b0bec5; }
 
     .videos {
       flex: 1;
@@ -140,6 +287,18 @@
     .videos.grid-2 { grid-template-columns: 1fr 1fr; }
     .videos.grid-3, .videos.grid-4 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
     .videos.grid-5, .videos.grid-6 { grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr 1fr; }
+    .videos.pip-layout {
+      display: block;
+      position: relative;
+      padding: 8px;
+    }
+    .videos.local-only #localVideo {
+      object-fit: contain;
+      background: #000;
+    }
+    .videos.pip-layout .video-wrapper {
+      transition: left 0.2s ease, top 0.2s ease, right 0.2s ease, bottom 0.2s ease, width 0.2s ease, height 0.2s ease, border-radius 0.2s ease, box-shadow 0.2s ease;
+    }
 
     .video-wrapper {
       position: relative;
@@ -154,6 +313,33 @@
       object-fit: cover;
       display: block;
     }
+    #localVideo.mirrored {
+      transform: scaleX(-1);
+    }
+
+    .video-wrapper.screen-share video {
+      object-fit: contain;
+    }
+    .video-wrapper.remote-main {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .video-wrapper.local-pip {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      width: min(32vw, 160px);
+      height: min(42vh, 240px);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      z-index: 3;
+      touch-action: none;
+    }
+    .video-wrapper.local-pip.dragging {
+      transition: none !important;
+    }
 
     .video-label {
       position: absolute;
@@ -165,87 +351,441 @@
       border-radius: 6px;
     }
 
-    .controls {
-      display: flex;
+    .facing-switch-btn {
+      position: absolute;
+      left: 10px;
+      bottom: 44px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(0, 0, 0, 0.38);
+      color: #fff;
+      font-size: 16px;
+      display: none;
       align-items: center;
       justify-content: center;
-      gap: 16px;
-      padding: 16px;
-      background: #1a1a1a;
-      border-top: 1px solid #222;
+      z-index: 12;
+      backdrop-filter: blur(2px);
+    }
+    .video-wrapper.remote-main .facing-switch-btn {
+      /* Keep camera switch above bottom controls when local video is large. */
+      bottom: calc(max(94px, env(safe-area-inset-bottom) + 94px));
+    }
+
+    .controls {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 22px;
+      padding: 14px 18px 16px;
+      background: #0f0f0f;
+      border-top: 1px solid #202020;
+    }
+
+    .control-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+    }
+
+    .control-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 0;
+    }
+
+    .ctrl-btn-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
     }
 
     .ctrl-btn {
-      width: 48px;
-      height: 48px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       border: none;
       cursor: pointer;
-      font-size: 20px;
+      font-size: 22px;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.15s;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+      transform: translateY(0);
+    }
+    .ctrl-btn svg {
+      width: 30px;
+      height: 30px;
+      display: block;
+      fill: currentColor;
+    }
+    .ctrl-icon-off {
+      display: none;
     }
 
     .ctrl-btn.on {
-      background: #2a2a2a;
-      color: #e0e0e0;
+      background: #2b2b2b;
+      color: #e6e6e6;
     }
-    .ctrl-btn.on:hover { background: #3a3a3a; }
+    .ctrl-btn.on:hover { background: #383838; }
 
     .ctrl-btn.off {
-      background: #d32f2f;
+      background: #c23030;
       color: #fff;
     }
-    .ctrl-btn.off:hover { background: #b71c1c; }
+    .ctrl-btn.off:hover { background: #a71f1f; }
 
     .ctrl-btn.hangup {
-      background: #d32f2f;
+      background: #e53935;
       color: #fff;
-      width: 56px;
-      height: 56px;
-      font-size: 22px;
+      width: 150px;
+      height: 58px;
+      border-radius: 22px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
     }
-    .ctrl-btn.hangup:hover { background: #b71c1c; }
+    .ctrl-btn.hangup:hover { background: #cc2f2b; }
+    .ctrl-btn.hangup svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .ctrl-btn.sharing {
+      background: #43a047;
+      color: #fff;
+    }
+    .ctrl-btn.sharing:hover { background: #388e3c; }
+
+    .ctrl-label {
+      font-size: 12px;
+      color: #d0d0d0;
+      line-height: 1;
+      white-space: nowrap;
+      text-align: center;
+    }
+    .ctrl-label.active {
+      color: #6adf6e;
+    }
+
+    .ctrl-menu-btn {
+      width: 22px;
+      height: 56px;
+      flex-shrink: 0;
+      border-radius: 0;
+      border: none;
+      cursor: pointer;
+      background: transparent;
+      color: #9a9ea4;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: color 0.15s ease;
+    }
+    .ctrl-menu-btn:hover {
+      color: #e0e0e0;
+    }
+    .ctrl-menu-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+
+    .ctrl-label-spacer {
+      height: 12px;
+    }
+
+    .device-select-overlay {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(100% + 8px);
+      background: #2a2a2a;
+      border: 1px solid #444;
+      border-radius: 10px;
+      padding: 6px 0;
+      z-index: 20;
+      min-width: 200px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      display: none;
+    }
+    .device-select-overlay.open {
+      display: block;
+    }
+    .device-option {
+      padding: 10px 16px;
+      font-size: 13px;
+      color: #d0d0d0;
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .device-option:hover {
+      background: #3a3a3a;
+    }
+    .device-option.selected {
+      color: #fff;
+    }
+    .device-option.selected::before {
+      content: '✓';
+      font-size: 14px;
+      color: #4fc3f7;
+    }
+    .device-option:not(.selected)::before {
+      content: '';
+      width: 14px;
+    }
+
+    .control-hidden-select {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
 
     @media (max-width: 640px) {
+      html, body {
+        overflow: hidden;
+        overscroll-behavior: none;
+        height: 100%;
+      }
+      body {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+      }
+      .call-view {
+        position: relative;
+        height: 100dvh;
+        overflow: hidden;
+      }
+      .topbar {
+        display: none;
+      }
+      .videos {
+        padding: 0;
+        gap: 0;
+      }
+      .video-wrapper {
+        border-radius: 0;
+      }
+      .video-wrapper.local-pip {
+        border-radius: 14px;
+      }
       .videos.grid-2 { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
-      .landing h1 { font-size: 32px; }
+      .landing-bg-copy {
+        inset: 0 -16% 0 -16%;
+        font-size: clamp(56px, 19vw, 112px);
+        line-height: 0.84;
+        opacity: 0.5;
+      }
+      .landing-bg-copy span {
+        width: 96vw;
+      }
+      .landing-bg-copy span {
+        color: rgba(198, 126, 56, 0.34);
+      }
+      .landing-bg-copy span:first-child,
+      .landing-bg-copy span:last-child {
+        color: rgba(198, 126, 56, 0.2);
+      }
+      .landing-bg-copy span:nth-child(2),
+      .landing-bg-copy span:nth-last-child(2) {
+        color: rgba(198, 126, 56, 0.26);
+      }
+      .landing-bg-copy .brand-line {
+        color: rgba(255, 156, 64, 0.96);
+      }
+      .landing-bg-copy .mobile-only {
+        display: block;
+      }
+      .landing-card {
+        width: min(420px, calc(100vw - 24px));
+        padding: 18px 14px;
+        margin-top: 0;
+      }
       .landing-actions { flex-direction: column; }
       .landing-actions input { width: 100%; }
+      .topbar-left {
+        width: 100%;
+        flex-wrap: wrap;
+      }
+      .device-select {
+        max-width: 48%;
+      }
+      .controls {
+        gap: 14px;
+        padding: 0 12px;
+      }
+      .control-item {
+        min-width: auto;
+        gap: 0;
+      }
+      .control-head {
+        gap: 0;
+      }
+      .controls .device-select,
+      .ctrl-label,
+      .ctrl-label-spacer {
+        display: none;
+      }
+      .ctrl-btn {
+        width: 56px;
+        height: 56px;
+        font-size: 22px;
+      }
+      .ctrl-btn.hangup {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        padding: 0;
+        font-size: 0;
+      }
+      .ctrl-btn.hangup::after {
+        content: '📞';
+        font-size: 22px;
+      }
+      .ctrl-btn.hangup span {
+        display: none;
+      }
+      .ctrl-menu-btn {
+        display: none;
+      }
+      #screenControlItem {
+        display: none;
+      }
+      .controls {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: max(12px, env(safe-area-inset-bottom));
+        background: transparent;
+        border-top: none;
+        z-index: 6;
+      }
     }
   </style>
 </head>
 <body>
 
   <div class="landing" id="landing">
-    <h1>FastCall</h1>
-    <p>Видеозвонки без задержек. Создайте комнату или присоединитесь по коду.</p>
-    <div class="landing-actions">
-      <input type="text" id="roomInput" placeholder="Код комнаты" />
-      <button class="btn btn-primary" id="joinBtn">Войти</button>
-      <button class="btn btn-secondary" id="newRoomBtn">Новая комната</button>
+    <div class="landing-bg-copy" aria-hidden="true">
+      <span>video</span>
+      <span>rooms</span>
+      <span class="brand-line">provod</span>
+      <span>connect</span>
+      <span class="mobile-only">friends</span>
+      <span>stream</span>
+      <span>people</span>
+      <span class="mobile-only">secure</span>
+      <span>online</span>
+      <span>calls</span>
+      <span class="mobile-only">daily</span>
+    </div>
+    <div class="landing-card">
+      <p id="landingDescription">Видеозвонки без задержек. Создайте комнату или присоединитесь по коду.</p>
+      <div class="landing-actions">
+        <input type="text" id="roomInput" placeholder="Код комнаты" />
+        <button class="btn btn-primary" id="joinBtn">Войти</button>
+        <button class="btn btn-secondary" id="newRoomBtn">Новая комната</button>
+      </div>
     </div>
   </div>
 
   <div class="call-view" id="callView">
     <div class="topbar">
-      <div class="room-id">Комната: <span id="roomDisplay"></span></div>
-      <div class="latency" id="latencyDisplay"></div>
+      <div class="topbar-left">
+        <div class="room-id"><span id="roomLabel">Комната</span>: <span id="roomDisplay"></span></div>
+        <button class="copy-link-btn" id="copyLinkBtn">Скопировать ссылку</button>
+      </div>
+      <div class="topbar-right">
+        <div class="quality-indicator high" id="qualityDisplay"></div>
+        <div class="quality-indicator neutral" id="networkStateDisplay"></div>
+        <div class="latency" id="latencyDisplay"></div>
+      </div>
     </div>
 
     <div class="videos grid-1" id="videosGrid">
       <div class="video-wrapper" id="localVideoWrapper">
         <video id="localVideo" autoplay playsinline muted></video>
-        <div class="video-label">Вы</div>
+        <button id="switchFacingBtn" class="facing-switch-btn" title="Сменить камеру">↺</button>
+        <div class="video-label" id="localVideoLabel">Вы</div>
       </div>
     </div>
 
     <div class="controls">
-      <button class="ctrl-btn on" id="toggleMic" title="Микрофон">🎤</button>
-      <button class="ctrl-btn on" id="toggleCam" title="Камера">📷</button>
-      <button class="ctrl-btn hangup" id="hangupBtn" title="Завершить">📞</button>
+      <div class="control-item">
+        <div class="control-head">
+          <div class="ctrl-btn-col">
+            <button class="ctrl-btn on" id="toggleMic" title="Микрофон" aria-label="Микрофон">
+              <svg class="ctrl-icon-on" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="8" y="2" width="8" height="14" rx="4" fill="currentColor"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M6.80273 12.7478C6.74426 12.3377 6.4141 12 5.99988 12C5.58567 12 5.24551 12.3371 5.29095 12.7488C5.63631 15.8781 8.12077 18.3629 11.2499 18.7088V21.25H8.99988C8.58567 21.25 8.24988 21.5858 8.24988 22C8.24988 22.4142 8.58567 22.75 8.99988 22.75H14.9999C15.4141 22.75 15.7499 22.4142 15.7499 22C15.7499 21.5858 15.4141 21.25 14.9999 21.25H12.7499V18.7088C15.879 18.3629 18.3635 15.8781 18.7088 12.7488C18.7543 12.3371 18.4141 12 17.9999 12C17.5857 12 17.2555 12.3377 17.197 12.7478C16.8341 15.2931 14.6455 17.25 11.9999 17.25C9.35426 17.25 7.1657 15.2931 6.80273 12.7478Z" fill="currentColor"/>
+              </svg>
+              <svg class="ctrl-icon-off" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7.05 3.64A1 1 0 1 0 5.64 5.05l5.36 5.36V11a1 1 0 1 0 2 0v-.59l4.95 4.95a3.98 3.98 0 0 0 1.05-2.69 1 1 0 1 0-2 0 2 2 0 0 1-.46 1.27L8.46 5.86A2 2 0 0 1 11 4h2a2 2 0 0 1 2 2v3a1 1 0 1 0 2 0V6a4 4 0 0 0-4-4h-2a3.97 3.97 0 0 0-3.95 1.64Zm12.31 17.31a1 1 0 0 0 0-1.41L15.91 16.1a6.89 6.89 0 0 1-2.91.88V20h3a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2h3v-3.02A7.02 7.02 0 0 1 4 10a1 1 0 1 1 2 0 5.02 5.02 0 0 0 7.99 4.03l4.96 4.96a1 1 0 0 0 1.41 0Z"/>
+              </svg>
+            </button>
+            <span class="ctrl-label" id="toggleMicLabel">Микрофон</span>
+          </div>
+          <button class="ctrl-menu-btn" id="cycleMicBtn" title="Сменить микрофон" aria-label="Сменить микрофон">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.59 7.7 12.9a1 1 0 1 1-1.4-1.42l5-5a1 1 0 0 1 1.4 0l5 5a1 1 0 1 1-1.4 1.42L12 8.6Z"/></svg>
+          </button>
+          <select id="micSelect" class="control-hidden-select" title="Микрофон"></select>
+        </div>
+        <div class="device-select-overlay" id="micDropdown"></div>
+      </div>
+      <div class="control-item">
+        <div class="control-head">
+          <div class="ctrl-btn-col">
+            <button class="ctrl-btn on" id="toggleCam" title="Камера" aria-label="Камера">
+              <svg class="ctrl-icon-on" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M1 8C1 6.89543 1.89543 6 3 6H13C15.2091 6 17 7.79086 17 10V17C17 18.1046 16.1046 19 15 19H5C2.79086 19 1 17.2091 1 15V8Z" fill="currentColor"/>
+                <path d="M18 9.56619C18 9.21493 18.1843 8.88942 18.4855 8.7087L21.4855 6.9087C22.152 6.50878 23 6.9889 23 7.76619V17.2338C23 18.0111 22.152 18.4912 21.4855 18.0913L18.4855 16.2913C18.1843 16.1106 18 15.7851 18 15.4338V9.56619Z" fill="currentColor"/>
+              </svg>
+              <svg class="ctrl-icon-off" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5.64 4.22a1 1 0 0 1 1.41 0L20 17.17a1 1 0 1 1-1.41 1.41l-1.4-1.4A3 3 0 0 1 14 20H7a3 3 0 0 1-3-3V6a3 3 0 0 1 2.78-2.99l-1.14-1.14a1 1 0 0 1 0-1.41ZM18 8.26l1.55-.93A2 2 0 0 1 22 9.05v5.72a2 2 0 0 1-2.69 1.87L18 15.33V8.26Z"/>
+              </svg>
+            </button>
+            <span class="ctrl-label" id="toggleCamLabel">Камера</span>
+          </div>
+          <button class="ctrl-menu-btn" id="cycleCamBtn" title="Сменить камеру" aria-label="Сменить камеру">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.59 7.7 12.9a1 1 0 1 1-1.4-1.42l5-5a1 1 0 0 1 1.4 0l5 5a1 1 0 1 1-1.4 1.42L12 8.6Z"/></svg>
+          </button>
+          <select id="cameraSelect" class="control-hidden-select" title="Камера"></select>
+        </div>
+        <div class="device-select-overlay" id="camDropdown"></div>
+      </div>
+      <div class="control-item" id="screenControlItem">
+        <div class="control-head">
+          <div class="ctrl-btn-col">
+            <button class="ctrl-btn on" id="toggleScreen" title="Демонстрация экрана" aria-label="Демонстрация экрана">
+              <svg viewBox="0 0 22 16" fill="none" aria-hidden="true">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M2 0C0.895431 0 0 0.895431 0 2V14C0 15.1046 0.89543 16 2 16H20C21.1046 16 22 15.1046 22 14V2C22 0.895431 21.1046 0 20 0H2ZM10.25 5.81055V11C10.25 11.4142 10.5858 11.75 11 11.75C11.4142 11.75 11.75 11.4142 11.75 11V5.81055L13.4697 7.53027C13.7626 7.82317 14.2374 7.82317 14.5303 7.53027C14.8232 7.23738 14.8232 6.76262 14.5303 6.46973L11.5303 3.46973C11.2557 3.19512 10.8209 3.17766 10.5264 3.41797L10.4697 3.46973L7.46973 6.46973C7.17683 6.76262 7.17683 7.23738 7.46973 7.53027C7.76262 7.82317 8.23738 7.82317 8.53027 7.53027L10.25 5.81055Z" fill="currentColor"/>
+              </svg>
+            </button>
+            <span class="ctrl-label" id="toggleScreenLabel">Демонстрация экрана</span>
+          </div>
+        </div>
+      </div>
+      <div class="control-item">
+        <div class="control-head">
+          <div class="ctrl-btn-col">
+            <button class="ctrl-btn hangup" id="hangupBtn" title="Завершить" aria-label="Завершить">
+              <span id="hangupButtonText">End</span>
+            </button>
+            <div class="ctrl-label-spacer"></div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -265,12 +805,23 @@
       offerToReceiveVideo: true,
     };
 
+    const IS_MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const MOBILE_VIDEO_CONSTRAINTS = {
+      width: { ideal: 540, max: 720 },
+      height: { ideal: 960, max: 1280 },
+      aspectRatio: { ideal: 9 / 16 },
+      facingMode: { ideal: 'user' },
+      frameRate: { ideal: 24, max: 30 },
+    };
+
+    const DESKTOP_VIDEO_CONSTRAINTS = {
+      width: { ideal: 1280, max: 1920 },
+      height: { ideal: 720, max: 1080 },
+      frameRate: { ideal: 30, max: 30 },
+    };
+
     const MEDIA_CONSTRAINTS = {
-      video: {
-        width: { ideal: 1280 },
-        height: { ideal: 720 },
-        frameRate: { ideal: 30, max: 60 },
-      },
+      video: IS_MOBILE ? MOBILE_VIDEO_CONSTRAINTS : DESKTOP_VIDEO_CONSTRAINTS,
       audio: {
         echoCancellation: true,
         noiseSuppression: true,
@@ -278,17 +829,775 @@
       },
     };
 
+    const QUALITY_PRESETS = {
+      mobile: {
+        oneToOne: { width: 540, height: 960, fps: 24, bitrate: 1_200_000 },
+        threeWay: { width: 480, height: 854, fps: 20, bitrate: 700_000 },
+        fourPlus: { width: 360, height: 640, fps: 15, bitrate: 450_000 },
+      },
+      desktop: {
+        oneToOne: { width: 1280, height: 720, fps: 30, bitrate: 2_200_000 },
+        threeWay: { width: 960, height: 540, fps: 24, bitrate: 1_000_000 },
+        fourPlus: { width: 854, height: 480, fps: 20, bitrate: 700_000 },
+      },
+    };
+
+    const SCREEN_BITRATE = 3_000_000;
+    const AUDIO_MAX_BITRATE = 40_000;
+    const AUDIO_MIN_BITRATE = 24_000;
+    const STABLE_LOOPS_TO_RECOVER = 3;
+    const UNSTABLE_LOOPS_TO_DEGRADE = 2;
+    const MAX_QUALITY_STAGE = 4; // 0 normal, 1 fps, 2 bitrate, 3 resolution, 4 audio-only
+    const ICE_RESTART_DELAY_MS = 4000;
+    const NO_FLOW_RECOVERY_MS = 12000;
+
+    const NO_FLOW_RELOAD_MS = 25000;
+
     let ws = null;
     let localStream = null;
+    let screenStream = null;
     let userId = crypto.randomUUID();
     let currentRoom = null;
     let peers = {};
     let micEnabled = true;
     let camEnabled = true;
+    let screenSharing = false;
+    let qualityStage = 0;
+    let stableLoops = 0;
+    let unstableLoops = 0;
+    let statsTimer = null;
+    let flowWatchdogTimer = null;
+    let backgroundAudioMode = false;
+    let selectedCameraId = '';
+    let selectedMicId = '';
+    const disconnectedIceTimers = {};
+    const peerInboundSnapshots = {};
+    let mediaLastProgressAt = Date.now();
+    let flowRecoveryInProgress = false;
+    let mobileFacingMode = 'user';
+    let canSwitchFacing = false;
+    let pipSwapped = false;
+    let pipSuppressSwapUntil = 0;
+    let pipDragActive = false;
+    let pipDragMoved = false;
+    let pipDragPointerId = null;
+    let pipDragStartX = 0;
+    let pipDragStartY = 0;
+    let pipDragOriginLeft = 0;
+    let pipDragOriginTop = 0;
+    let pipDragTarget = null;
 
     const $ = (id) => document.getElementById(id);
+    const IS_RUSSIAN = (navigator.languages || [navigator.language || 'en']).some((lang) =>
+      String(lang).toLowerCase().startsWith('ru')
+    );
+    const LOCALE = IS_RUSSIAN ? 'ru' : 'en';
+    const I18N = {
+      ru: {
+        landingDescription: 'Видеозвонки без задержек. Создайте комнату или присоединитесь по коду.',
+        roomPlaceholder: 'Код комнаты',
+        join: 'Войти',
+        newRoom: 'Новая комната',
+        room: 'Комната',
+        copyLink: 'Скопировать ссылку',
+        copied: 'Скопировано!',
+        you: 'Вы',
+        mic: 'Микрофон',
+        camera: 'Камера',
+        screenShare: 'Демонстрация экрана',
+        hangup: 'Завершить',
+        muteAction: 'Откл. звук',
+        unmuteAction: 'Вкл. звук',
+        stopVideoAction: 'Стоп видео',
+        startVideoAction: 'Видео',
+        shareScreenAction: 'Демонстрация экрана',
+        stopShareAction: 'Остановить показ',
+        endAction: 'Завершить',
+        switchMic: 'Сменить микрофон',
+        switchCamera: 'Сменить камеру',
+        cameraFallback: 'Камера',
+        micFallback: 'Микрофон',
+        accessError: 'Не удалось получить доступ к камере/микрофону',
+        audioOnly: 'только аудио',
+        rtt: 'RTT',
+        stateMobileMode: 'мобильный режим',
+        stateDesktopMode: 'режим десктопа',
+        stateRecoveringMedia: 'восстановление медиа',
+        stateUnstable: 'нестабильно',
+        stateStable: 'стабильно',
+        stateBackgroundAudio: 'фон: только аудио',
+        stateRecovering: 'восстановление',
+        stateReconnecting: 'переподключение',
+        stateReloading: 'перезагрузка',
+      },
+      en: {
+        landingDescription: 'Low-latency video calls. Create a room or join with a code.',
+        roomPlaceholder: 'Room code',
+        join: 'Join',
+        newRoom: 'New room',
+        room: 'Room',
+        copyLink: 'Copy link',
+        copied: 'Copied!',
+        you: 'You',
+        mic: 'Microphone',
+        camera: 'Camera',
+        screenShare: 'Screen share',
+        hangup: 'Hang up',
+        muteAction: 'Mute',
+        unmuteAction: 'Unmute',
+        stopVideoAction: 'Stop Video',
+        startVideoAction: 'Start Video',
+        shareScreenAction: 'Share Screen',
+        stopShareAction: 'Stop Share',
+        endAction: 'End',
+        switchMic: 'Switch microphone',
+        switchCamera: 'Switch camera',
+        cameraFallback: 'Camera',
+        micFallback: 'Microphone',
+        accessError: 'Failed to access camera/microphone',
+        audioOnly: 'audio only',
+        rtt: 'RTT',
+        stateMobileMode: 'mobile mode',
+        stateDesktopMode: 'desktop mode',
+        stateRecoveringMedia: 'recovering media',
+        stateUnstable: 'unstable',
+        stateStable: 'stable',
+        stateBackgroundAudio: 'background audio',
+        stateRecovering: 'recovering',
+        stateReconnecting: 'reconnecting',
+        stateReloading: 'reloading',
+      },
+    };
+    const t = (key) => I18N[LOCALE]?.[key] || I18N.en[key] || key;
 
-    // --- Landing ---
+    function applyStaticI18n() {
+      const roomInput = $('roomInput');
+      if (roomInput) roomInput.placeholder = t('roomPlaceholder');
+      const joinBtn = $('joinBtn');
+      if (joinBtn) joinBtn.textContent = t('join');
+      const newRoomBtn = $('newRoomBtn');
+      if (newRoomBtn) newRoomBtn.textContent = t('newRoom');
+      const landingDescription = $('landingDescription');
+      if (landingDescription) landingDescription.textContent = t('landingDescription');
+      const roomLabel = $('roomLabel');
+      if (roomLabel) roomLabel.textContent = t('room');
+      const copyLinkBtn = $('copyLinkBtn');
+      if (copyLinkBtn) copyLinkBtn.textContent = t('copyLink');
+      const localVideoLabel = $('localVideoLabel');
+      if (localVideoLabel) localVideoLabel.textContent = t('you');
+      const toggleMic = $('toggleMic');
+      if (toggleMic) toggleMic.title = t('mic');
+      const toggleCam = $('toggleCam');
+      if (toggleCam) toggleCam.title = t('camera');
+      const toggleScreen = $('toggleScreen');
+      if (toggleScreen) toggleScreen.title = t('screenShare');
+      const hangupBtn = $('hangupBtn');
+      if (hangupBtn) hangupBtn.title = t('hangup');
+      const hangupButtonText = $('hangupButtonText');
+      if (hangupButtonText) hangupButtonText.textContent = t('endAction');
+      const switchFacingBtn = $('switchFacingBtn');
+      if (switchFacingBtn) switchFacingBtn.title = t('switchCamera');
+      const cameraSelect = $('cameraSelect');
+      if (cameraSelect) cameraSelect.title = t('camera');
+      const micSelect = $('micSelect');
+      if (micSelect) micSelect.title = t('mic');
+      const cycleMicBtn = $('cycleMicBtn');
+      if (cycleMicBtn) cycleMicBtn.title = t('switchMic');
+      const cycleCamBtn = $('cycleCamBtn');
+      if (cycleCamBtn) cycleCamBtn.title = t('switchCamera');
+      syncControlStateUI();
+    }
+
+    function syncControlStateUI() {
+      const micBtn = $('toggleMic');
+      if (micBtn) {
+        micBtn.className = `ctrl-btn ${micEnabled ? 'on' : 'off'}`;
+        const onIcon = micBtn.querySelector('.ctrl-icon-on');
+        const offIcon = micBtn.querySelector('.ctrl-icon-off');
+        if (onIcon) onIcon.style.display = micEnabled ? 'block' : 'none';
+        if (offIcon) offIcon.style.display = micEnabled ? 'none' : 'block';
+      }
+      const camBtn = $('toggleCam');
+      if (camBtn) {
+        camBtn.className = `ctrl-btn ${camEnabled ? 'on' : 'off'}`;
+        const onIcon = camBtn.querySelector('.ctrl-icon-on');
+        const offIcon = camBtn.querySelector('.ctrl-icon-off');
+        if (onIcon) onIcon.style.display = camEnabled ? 'block' : 'none';
+        if (offIcon) offIcon.style.display = camEnabled ? 'none' : 'block';
+      }
+      const screenBtn = $('toggleScreen');
+      if (screenBtn) screenBtn.className = `ctrl-btn ${screenSharing ? 'sharing' : 'on'}`;
+
+      const micLabel = $('toggleMicLabel');
+      if (micLabel) micLabel.textContent = t(micEnabled ? 'muteAction' : 'unmuteAction');
+      const camLabel = $('toggleCamLabel');
+      if (camLabel) camLabel.textContent = t(camEnabled ? 'stopVideoAction' : 'startVideoAction');
+      const screenLabel = $('toggleScreenLabel');
+      if (screenLabel) {
+        screenLabel.textContent = t(screenSharing ? 'stopShareAction' : 'shareScreenAction');
+        screenLabel.classList.toggle('active', screenSharing);
+      }
+    }
+
+    function getRoomFromURL() {
+      const hash = location.hash.slice(1);
+      if (hash) return hash;
+      const params = new URLSearchParams(location.search);
+      return params.get('room');
+    }
+
+    function setRoomInURL(roomId) {
+      history.replaceState(null, '', `#${roomId}`);
+    }
+
+    function buildRoomLink(roomId) {
+      return `${location.origin}#${roomId}`;
+    }
+
+    function getParticipantCount() {
+      return Object.keys(peers).length + 1;
+    }
+
+    function getBaseProfile() {
+      const count = getParticipantCount();
+      const bucket = count <= 2 ? 'oneToOne' : count === 3 ? 'threeWay' : 'fourPlus';
+      return (IS_MOBILE ? QUALITY_PRESETS.mobile : QUALITY_PRESETS.desktop)[bucket];
+    }
+
+    function getActiveVideoTrack() {
+      if (screenSharing && screenStream) return screenStream.getVideoTracks()[0] || null;
+      if (!localStream) return null;
+      return localStream.getVideoTracks()[0] || null;
+    }
+
+    function updateLocalMirror() {
+      const localVideo = $('localVideo');
+      if (!localVideo) return;
+      const shouldMirror = !screenSharing && mobileFacingMode !== 'environment';
+      localVideo.classList.toggle('mirrored', shouldMirror);
+    }
+
+    function setupPipDragHandlers() {
+      const grid = $('videosGrid');
+      if (!IS_MOBILE || !grid || grid.dataset.pipDragInit === '1') return;
+      grid.dataset.pipDragInit = '1';
+
+      // Swap should work only when tapping the current small PiP.
+      grid.addEventListener('click', (event) => {
+        if (!IS_MOBILE || getParticipantCount() !== 2) return;
+        if (Date.now() < pipSuppressSwapUntil) return;
+        if (event.target.closest('button, select, input, textarea')) return;
+        const smallVideo = event.target.closest('.local-pip');
+        if (!smallVideo) return;
+        pipSwapped = !pipSwapped;
+        updateGrid();
+      });
+
+      grid.addEventListener('pointerdown', (event) => {
+        if (!IS_MOBILE || getParticipantCount() !== 2) return;
+        if (event.target.closest('button, select, input, textarea')) return;
+        const target = event.target.closest('.local-pip');
+        if (!target) return;
+        if (event.pointerType === 'mouse' && event.button !== 0) return;
+
+        const gridRect = grid.getBoundingClientRect();
+        const targetRect = target.getBoundingClientRect();
+        target.style.right = 'auto';
+        target.style.bottom = 'auto';
+        target.style.left = `${targetRect.left - gridRect.left}px`;
+        target.style.top = `${targetRect.top - gridRect.top}px`;
+
+        pipDragActive = true;
+        pipDragMoved = false;
+        pipDragPointerId = event.pointerId;
+        pipDragTarget = target;
+        pipDragStartX = event.clientX;
+        pipDragStartY = event.clientY;
+        pipDragOriginLeft = targetRect.left - gridRect.left;
+        pipDragOriginTop = targetRect.top - gridRect.top;
+        pipDragTarget.classList.add('dragging');
+
+        try {
+          target.setPointerCapture(event.pointerId);
+        } catch {}
+        event.preventDefault();
+      });
+
+      grid.addEventListener('pointermove', (event) => {
+        if (!pipDragActive || !pipDragTarget || event.pointerId !== pipDragPointerId) return;
+        const gridRect = grid.getBoundingClientRect();
+        const dx = event.clientX - pipDragStartX;
+        const dy = event.clientY - pipDragStartY;
+        if (Math.abs(dx) > 3 || Math.abs(dy) > 3) pipDragMoved = true;
+
+        const maxLeft = Math.max(0, gridRect.width - pipDragTarget.offsetWidth);
+        const maxTop = Math.max(0, gridRect.height - pipDragTarget.offsetHeight);
+        const nextLeft = Math.min(maxLeft, Math.max(0, pipDragOriginLeft + dx));
+        const nextTop = Math.min(maxTop, Math.max(0, pipDragOriginTop + dy));
+        pipDragTarget.style.left = `${nextLeft}px`;
+        pipDragTarget.style.top = `${nextTop}px`;
+      });
+
+      const finishDrag = (event) => {
+        if (!pipDragActive || event.pointerId !== pipDragPointerId) return;
+        if (pipDragMoved) {
+          pipSuppressSwapUntil = Date.now() + 250;
+        }
+        if (pipDragTarget) {
+          pipDragTarget.classList.remove('dragging');
+        }
+        pipDragActive = false;
+        pipDragMoved = false;
+        pipDragPointerId = null;
+        pipDragTarget = null;
+      };
+
+      grid.addEventListener('pointerup', finishDrag);
+      grid.addEventListener('pointercancel', finishDrag);
+    }
+
+    async function refreshFacingSwitchAvailability() {
+      if (!IS_MOBILE) return;
+      const btn = $('switchFacingBtn');
+      if (!btn) return;
+      try {
+        const devices = await navigator.mediaDevices.enumerateDevices();
+        const cams = devices.filter((d) => d.kind === 'videoinput');
+        canSwitchFacing = cams.length > 1;
+      } catch {
+        canSwitchFacing = false;
+      }
+      btn.style.display = canSwitchFacing ? 'inline-flex' : 'none';
+    }
+
+    function preferOpus(sdp) {
+      if (!sdp) return sdp;
+      const lines = sdp.split('\r\n');
+      const mLineIndex = lines.findIndex((line) => line.startsWith('m=audio '));
+      if (mLineIndex === -1) return sdp;
+      const opusLine = lines.find((line) => /a=rtpmap:(\d+)\s+opus\/48000/i.test(line));
+      if (!opusLine) return sdp;
+      const opusPayload = opusLine.match(/a=rtpmap:(\d+)\s+opus\/48000/i)?.[1];
+      if (!opusPayload) return sdp;
+      const parts = lines[mLineIndex].trim().split(' ');
+      const header = parts.slice(0, 3);
+      const payloads = parts.slice(3).filter(Boolean);
+      const ordered = [opusPayload, ...payloads.filter((p) => p !== opusPayload)];
+      lines[mLineIndex] = [...header, ...ordered].join(' ');
+      return lines.join('\r\n');
+    }
+
+    function setNetworkState(label, cssClass) {
+      const el = $('networkStateDisplay');
+      el.className = `quality-indicator ${cssClass}`;
+      el.textContent = t(label);
+    }
+
+    function markMediaProgress() {
+      mediaLastProgressAt = Date.now();
+    }
+
+    function renderQualityTag() {
+      const base = getBaseProfile();
+      const qualityEl = $('qualityDisplay');
+      if (qualityStage >= 4 || backgroundAudioMode) {
+        qualityEl.className = 'quality-indicator low';
+        qualityEl.textContent = t('audioOnly');
+        return;
+      }
+      const fps = qualityStage === 0 ? base.fps : qualityStage === 1 ? Math.min(base.fps, 20) : Math.min(base.fps, 15);
+      const width = qualityStage >= 3 ? Math.max(640, Math.round(base.width * 0.75)) : base.width;
+      const height = qualityStage >= 3 ? Math.max(360, Math.round(base.height * 0.75)) : base.height;
+      const label = `${width}x${height}@${fps}`;
+      qualityEl.className = `quality-indicator ${qualityStage <= 1 ? 'high' : qualityStage <= 3 ? 'medium' : 'low'}`;
+      qualityEl.textContent = label;
+    }
+
+    async function applyLocalVideoConstraints() {
+      if (screenSharing || !localStream || qualityStage >= 4 || backgroundAudioMode) return;
+      const track = localStream.getVideoTracks()[0];
+      if (!track) return;
+      const base = getBaseProfile();
+      const fps = qualityStage === 0 ? base.fps : qualityStage === 1 ? Math.min(base.fps, 20) : Math.min(base.fps, 15);
+      const width = qualityStage >= 3 ? Math.max(640, Math.round(base.width * 0.75)) : base.width;
+      const height = qualityStage >= 3 ? Math.max(360, Math.round(base.height * 0.75)) : base.height;
+      try {
+        await track.applyConstraints({
+          width: { ideal: width, max: width },
+          height: { ideal: height, max: height },
+          frameRate: { ideal: fps, max: fps },
+        });
+      } catch {}
+    }
+
+    async function tuneAudioSender(peerId) {
+      const peer = peers[peerId];
+      if (!peer) return;
+      for (const sender of peer.pc.getSenders()) {
+        if (sender.track?.kind !== 'audio') continue;
+        try {
+          const params = sender.getParameters();
+          if (!params.encodings || params.encodings.length === 0) params.encodings = [{}];
+          params.encodings[0].maxBitrate = AUDIO_MAX_BITRATE;
+          params.encodings[0].minBitrate = AUDIO_MIN_BITRATE;
+          await sender.setParameters(params);
+        } catch {}
+      }
+    }
+
+    async function syncVideoSender(peerId) {
+      const peer = peers[peerId];
+      if (!peer) return;
+      const sender = peer.pc.getSenders().find((s) => s.track?.kind === 'video' || s.track === null);
+      if (!sender) return;
+      const shouldSendVideo = camEnabled && !backgroundAudioMode && qualityStage < 4;
+      const targetTrack = shouldSendVideo ? getActiveVideoTrack() : null;
+      try {
+        await sender.replaceTrack(targetTrack || null);
+      } catch {}
+    }
+
+    async function applyVideoSenderParams(peerId) {
+      const peer = peers[peerId];
+      if (!peer) return;
+      const base = getBaseProfile();
+      const sender = peer.pc.getSenders().find((s) => s.track?.kind === 'video' || s.track === null);
+      if (!sender) return;
+      try {
+        const params = sender.getParameters();
+        if (!params.encodings || params.encodings.length === 0) params.encodings = [{}];
+        let bitrate = base.bitrate;
+        if (qualityStage === 2) bitrate = Math.round(base.bitrate * 0.65);
+        if (qualityStage >= 3) bitrate = Math.round(base.bitrate * 0.5);
+        if (qualityStage >= 4) bitrate = Math.round(base.bitrate * 0.3);
+        if (screenSharing) bitrate = SCREEN_BITRATE;
+
+        let maxFramerate = base.fps;
+        if (qualityStage >= 1) maxFramerate = Math.min(base.fps, 20);
+        if (qualityStage >= 2) maxFramerate = Math.min(base.fps, 15);
+        params.encodings[0].maxBitrate = bitrate;
+        params.encodings[0].maxFramerate = maxFramerate;
+        await sender.setParameters(params);
+      } catch {}
+    }
+
+    async function applyQualityPolicy() {
+      await applyLocalVideoConstraints();
+      for (const peerId of Object.keys(peers)) {
+        await syncVideoSender(peerId);
+        await applyVideoSenderParams(peerId);
+      }
+      renderQualityTag();
+    }
+
+    async function setQualityStage(nextStage) {
+      const bounded = Math.max(0, Math.min(MAX_QUALITY_STAGE, nextStage));
+      if (bounded === qualityStage) return;
+      qualityStage = bounded;
+      await applyQualityPolicy();
+    }
+
+    async function maybeRecoverQuality() {
+      if (backgroundAudioMode || qualityStage === 0) return;
+      stableLoops += 1;
+      if (stableLoops >= STABLE_LOOPS_TO_RECOVER) {
+        stableLoops = 0;
+        unstableLoops = 0;
+        await setQualityStage(qualityStage - 1);
+      }
+    }
+
+    async function maybeDegradeQuality() {
+      unstableLoops += 1;
+      stableLoops = 0;
+      if (unstableLoops >= UNSTABLE_LOOPS_TO_DEGRADE) {
+        unstableLoops = 0;
+        await setQualityStage(qualityStage + 1);
+      }
+    }
+
+    function startStatsLoop() {
+      if (statsTimer) clearInterval(statsTimer);
+      const interval = IS_MOBILE ? 5000 : 3000;
+      statsTimer = setInterval(adaptQualityFromStats, interval);
+    }
+
+    function stopStatsLoop() {
+      if (statsTimer) clearInterval(statsTimer);
+      statsTimer = null;
+    }
+
+    function startFlowWatchdog() {
+      if (flowWatchdogTimer) clearInterval(flowWatchdogTimer);
+      flowWatchdogTimer = setInterval(async () => {
+        if (!currentRoom || Object.keys(peers).length === 0) {
+          markMediaProgress();
+          return;
+        }
+        const noFlowForMs = Date.now() - mediaLastProgressAt;
+        if (noFlowForMs > NO_FLOW_RECOVERY_MS && !flowRecoveryInProgress) {
+          flowRecoveryInProgress = true;
+          setNetworkState('stateRecoveringMedia', 'medium');
+          for (const peerId of Object.keys(peers)) {
+            await restartIceForPeer(peerId);
+          }
+          setTimeout(() => {
+            flowRecoveryInProgress = false;
+          }, 5000);
+        }
+        if (noFlowForMs > NO_FLOW_RELOAD_MS) {
+          setNetworkState('stateReloading', 'low');
+          location.reload();
+        }
+      }, 3000);
+    }
+
+    function stopFlowWatchdog() {
+      if (flowWatchdogTimer) clearInterval(flowWatchdogTimer);
+      flowWatchdogTimer = null;
+    }
+
+    async function restartIceForPeer(peerId) {
+      const peer = peers[peerId];
+      if (!peer || !ws || ws.readyState !== WebSocket.OPEN) return;
+      try {
+        const offer = await peer.pc.createOffer({ iceRestart: true });
+        offer.sdp = preferOpus(offer.sdp);
+        await peer.pc.setLocalDescription(offer);
+        ws.send(JSON.stringify({ type: 'offer', target: peerId, sdp: offer }));
+      } catch {}
+    }
+
+    async function adaptQualityFromStats() {
+      let sumRtt = 0;
+      let rttCount = 0;
+      let worstVideoLoss = 0;
+      let worstAudioLoss = 0;
+      let worstAudioJitterMs = 0;
+      let mediaFlowDetected = false;
+      for (const [peerId, peer] of Object.entries(peers)) {
+        try {
+          const stats = await peer.pc.getStats();
+          let rtt = 0;
+          let videoLoss = 0;
+          let audioLoss = 0;
+          let audioJitterMs = 0;
+          let inboundAudioPackets = 0;
+          let inboundVideoPackets = 0;
+          stats.forEach((report) => {
+            if (report.type === 'candidate-pair' && report.state === 'succeeded' && report.currentRoundTripTime !== undefined) {
+              rtt = Math.max(rtt, report.currentRoundTripTime * 1000);
+            }
+            if (report.type === 'remote-inbound-rtp' && report.kind === 'video' && typeof report.fractionLost === 'number') {
+              videoLoss = Math.max(videoLoss, report.fractionLost * 100);
+            }
+            if (report.type === 'remote-inbound-rtp' && report.kind === 'audio' && typeof report.fractionLost === 'number') {
+              audioLoss = Math.max(audioLoss, report.fractionLost * 100);
+            }
+            if (report.type === 'inbound-rtp' && report.kind === 'audio' && typeof report.jitter === 'number') {
+              audioJitterMs = Math.max(audioJitterMs, report.jitter * 1000);
+            }
+            if (report.type === 'inbound-rtp' && report.kind === 'audio' && typeof report.packetsReceived === 'number') {
+              inboundAudioPackets = Math.max(inboundAudioPackets, report.packetsReceived);
+            }
+            if (report.type === 'inbound-rtp' && report.kind === 'video' && typeof report.packetsReceived === 'number') {
+              inboundVideoPackets = Math.max(inboundVideoPackets, report.packetsReceived);
+            }
+          });
+
+          const prev = peerInboundSnapshots[peerId] || { audio: 0, video: 0 };
+          if (inboundAudioPackets > prev.audio || inboundVideoPackets > prev.video) {
+            mediaFlowDetected = true;
+          }
+          peerInboundSnapshots[peerId] = { audio: inboundAudioPackets, video: inboundVideoPackets };
+
+          sumRtt += rtt;
+          rttCount += 1;
+          worstVideoLoss = Math.max(worstVideoLoss, videoLoss);
+          worstAudioLoss = Math.max(worstAudioLoss, audioLoss);
+          worstAudioJitterMs = Math.max(worstAudioJitterMs, audioJitterMs);
+
+          if (peer.pc.iceConnectionState === 'failed') {
+            await restartIceForPeer(peerId);
+          }
+        } catch {}
+      }
+
+      if (mediaFlowDetected) {
+        markMediaProgress();
+      }
+
+      const avgRtt = rttCount > 0 ? Math.round(sumRtt / rttCount) : 0;
+      $('latencyDisplay').textContent = `${t('rtt')}: ${avgRtt} ms`;
+
+      const unstable = avgRtt > 250 || worstVideoLoss > 5 || worstAudioLoss > 3 || worstAudioJitterMs > 45;
+      if (unstable) {
+        setNetworkState('stateUnstable', 'low');
+        await maybeDegradeQuality();
+      } else {
+        setNetworkState('stateStable', 'high');
+        await maybeRecoverQuality();
+      }
+    }
+
+    function setupVisibilityHandling() {
+      document.addEventListener('visibilitychange', async () => {
+        if (!IS_MOBILE || !currentRoom) return;
+        if (document.visibilityState === 'hidden') {
+          backgroundAudioMode = true;
+          setNetworkState('stateBackgroundAudio', 'medium');
+          await applyQualityPolicy();
+        } else {
+          backgroundAudioMode = false;
+          setNetworkState('stateRecovering', 'medium');
+          await setQualityStage(Math.min(qualityStage, 2));
+        }
+      });
+    }
+
+    async function populateDeviceSelectors() {
+      if (!navigator.mediaDevices?.enumerateDevices) return;
+      try {
+        const devices = await navigator.mediaDevices.enumerateDevices();
+        const cameras = devices.filter((d) => d.kind === 'videoinput');
+        const mics = devices.filter((d) => d.kind === 'audioinput');
+
+        const cameraSelect = $('cameraSelect');
+        const micSelect = $('micSelect');
+
+        cameraSelect.innerHTML = '';
+        micSelect.innerHTML = '';
+
+        cameras.forEach((cam, idx) => {
+          const opt = document.createElement('option');
+          opt.value = cam.deviceId;
+          opt.textContent = cam.label || `${t('cameraFallback')} ${idx + 1}`;
+          cameraSelect.appendChild(opt);
+        });
+
+        mics.forEach((mic, idx) => {
+          const opt = document.createElement('option');
+          opt.value = mic.deviceId;
+          opt.textContent = mic.label || `${t('micFallback')} ${idx + 1}`;
+          micSelect.appendChild(opt);
+        });
+
+        if (!selectedCameraId && cameras[0]) selectedCameraId = cameras[0].deviceId;
+        if (!selectedMicId && mics[0]) selectedMicId = mics[0].deviceId;
+        if (selectedCameraId) cameraSelect.value = selectedCameraId;
+        if (selectedMicId) micSelect.value = selectedMicId;
+      } catch {}
+    }
+
+    async function replaceLocalTracks(newStream) {
+      const prevAudioEnabled = micEnabled;
+      const prevVideoEnabled = camEnabled;
+      const oldStream = localStream;
+      localStream = newStream;
+
+      const audioTrack = localStream.getAudioTracks()[0];
+      const videoTrack = localStream.getVideoTracks()[0];
+      selectedCameraId = videoTrack?.getSettings?.().deviceId || selectedCameraId;
+      selectedMicId = audioTrack?.getSettings?.().deviceId || selectedMicId;
+      mobileFacingMode = videoTrack?.getSettings?.().facingMode || mobileFacingMode;
+      if (audioTrack) audioTrack.enabled = prevAudioEnabled;
+      if (videoTrack) videoTrack.enabled = prevVideoEnabled;
+      $('localVideo').srcObject = screenSharing ? screenStream : localStream;
+      updateLocalMirror();
+
+      for (const peerId of Object.keys(peers)) {
+        const pc = peers[peerId].pc;
+        const audioSender = pc.getSenders().find((s) => s.track?.kind === 'audio');
+        const videoSender = pc.getSenders().find((s) => s.track?.kind === 'video' || s.track === null);
+        if (audioSender && audioTrack) {
+          try {
+            await audioSender.replaceTrack(audioTrack);
+          } catch {}
+        }
+        if (videoSender && !screenSharing) {
+          try {
+            await videoSender.replaceTrack(videoTrack || null);
+          } catch {}
+        }
+        await tuneAudioSender(peerId);
+        await applyVideoSenderParams(peerId);
+      }
+
+      if (oldStream) {
+        oldStream.getTracks().forEach((t) => t.stop());
+      }
+    }
+
+    async function switchInputDevices() {
+      if (!currentRoom) return;
+      const cameraId = $('cameraSelect').value || selectedCameraId;
+      const micId = $('micSelect').value || selectedMicId;
+      selectedCameraId = cameraId;
+      selectedMicId = micId;
+
+      const constraints = {
+        video: {
+          ...(IS_MOBILE ? MOBILE_VIDEO_CONSTRAINTS : DESKTOP_VIDEO_CONSTRAINTS),
+          ...(cameraId ? { deviceId: { exact: cameraId } } : {}),
+        },
+        audio: {
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: true,
+          ...(micId ? { deviceId: { exact: micId } } : {}),
+        },
+      };
+
+      try {
+        const newStream = await navigator.mediaDevices.getUserMedia(constraints);
+        await replaceLocalTracks(newStream);
+        await applyQualityPolicy();
+      } catch {}
+    }
+
+    async function switchFacingModeMobile() {
+      if (!IS_MOBILE || !canSwitchFacing || !currentRoom || screenSharing) return;
+      const nextMode = mobileFacingMode === 'user' ? 'environment' : 'user';
+      const audioDeviceId = selectedMicId || localStream?.getAudioTracks()[0]?.getSettings?.().deviceId;
+      const strictConstraints = {
+        video: {
+          ...MOBILE_VIDEO_CONSTRAINTS,
+          facingMode: { exact: nextMode },
+        },
+        audio: {
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: true,
+          ...(audioDeviceId ? { deviceId: { exact: audioDeviceId } } : {}),
+        },
+      };
+      const fallbackConstraints = {
+        video: {
+          ...MOBILE_VIDEO_CONSTRAINTS,
+          facingMode: { ideal: nextMode },
+        },
+        audio: {
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: true,
+          ...(audioDeviceId ? { deviceId: { exact: audioDeviceId } } : {}),
+        },
+      };
+      try {
+        const newStream = await navigator.mediaDevices.getUserMedia(strictConstraints);
+        mobileFacingMode = nextMode;
+        await replaceLocalTracks(newStream);
+        await applyQualityPolicy();
+      } catch {
+        try {
+          const newStream = await navigator.mediaDevices.getUserMedia(fallbackConstraints);
+          mobileFacingMode = nextMode;
+          await replaceLocalTracks(newStream);
+          await applyQualityPolicy();
+        } catch {}
+      }
+    }
+
     $('newRoomBtn').onclick = () => {
       const room = Math.random().toString(36).substring(2, 8);
       $('roomInput').value = room;
@@ -304,73 +1613,97 @@
       if (e.key === 'Enter') $('joinBtn').click();
     });
 
-    async function joinRoom(roomId) {
-      currentRoom = roomId;
+    const autoRoom = getRoomFromURL();
+    applyStaticI18n();
+    if (IS_MOBILE) {
+      window.scrollTo(0, 0);
+    }
+    if (autoRoom) {
+      $('roomInput').value = autoRoom;
+      joinRoom(autoRoom);
+    }
 
+    async function joinRoom(roomId) {
+      if (IS_MOBILE) {
+        window.scrollTo(0, 0);
+      }
+      currentRoom = roomId;
+      setRoomInURL(roomId);
       try {
         localStream = await navigator.mediaDevices.getUserMedia(MEDIA_CONSTRAINTS);
       } catch (e) {
-        alert('Не удалось получить доступ к камере/микрофону: ' + e.message);
+        alert(`${t('accessError')}: ${e.message}`);
         return;
       }
 
-      $('localVideo').srcObject = localStream;
+      selectedCameraId = localStream.getVideoTracks()[0]?.getSettings?.().deviceId || selectedCameraId;
+      selectedMicId = localStream.getAudioTracks()[0]?.getSettings?.().deviceId || selectedMicId;
+      mobileFacingMode = localStream.getVideoTracks()[0]?.getSettings?.().facingMode || 'user';
+      if (!IS_MOBILE) {
+        await populateDeviceSelectors();
+        $('cameraSelect').onchange = switchInputDevices;
+        $('micSelect').onchange = switchInputDevices;
+      } else {
+        await refreshFacingSwitchAvailability();
+      }
 
+      $('localVideo').srcObject = localStream;
+      updateLocalMirror();
+      $('switchFacingBtn').onclick = (event) => {
+        event.stopPropagation();
+        switchFacingModeMobile();
+      };
       $('landing').classList.add('hidden');
       $('callView').classList.add('active');
       $('roomDisplay').textContent = roomId;
-      $('roomDisplay').onclick = () => {
-        navigator.clipboard.writeText(roomId);
+      $('roomDisplay').onclick = () => navigator.clipboard.writeText(buildRoomLink(roomId));
+      $('copyLinkBtn').onclick = () => {
+        navigator.clipboard.writeText(buildRoomLink(roomId));
+        $('copyLinkBtn').textContent = t('copied');
+        $('copyLinkBtn').classList.add('copied');
+        setTimeout(() => {
+          $('copyLinkBtn').textContent = t('copyLink');
+          $('copyLinkBtn').classList.remove('copied');
+        }, 2000);
       };
-
+      setNetworkState(IS_MOBILE ? 'stateMobileMode' : 'stateDesktopMode', 'neutral');
+      renderQualityTag();
+      setupPipDragHandlers();
+      setupVisibilityHandling();
+      startStatsLoop();
+      markMediaProgress();
+      startFlowWatchdog();
       connectWebSocket(roomId);
     }
 
-    // --- WebSocket Signaling ---
     function connectWebSocket(roomId) {
       const proto = location.protocol === 'https:' ? 'wss' : 'ws';
       ws = new WebSocket(`${proto}://${location.host}`);
-
-      ws.onopen = () => {
-        ws.send(JSON.stringify({ type: 'join', room: roomId, userId }));
-      };
+      ws.onopen = () => ws.send(JSON.stringify({ type: 'join', room: roomId, userId }));
 
       ws.onmessage = async (event) => {
         const msg = JSON.parse(event.data);
-
         switch (msg.type) {
           case 'peers':
-            for (const peerId of msg.peers) {
-              await createPeerConnection(peerId, true);
-            }
+            for (const peerId of msg.peers) await createPeerConnection(peerId, true);
             break;
-
           case 'peer-joined':
             await createPeerConnection(msg.peerId, false);
             break;
-
           case 'offer':
-            if (!peers[msg.from]) {
-              await createPeerConnection(msg.from, false);
-            }
+            if (!peers[msg.from]) await createPeerConnection(msg.from, false);
             await peers[msg.from].pc.setRemoteDescription(new RTCSessionDescription(msg.sdp));
             const answer = await peers[msg.from].pc.createAnswer(SDP_CONSTRAINTS);
+            answer.sdp = preferOpus(answer.sdp);
             await peers[msg.from].pc.setLocalDescription(answer);
             ws.send(JSON.stringify({ type: 'answer', target: msg.from, sdp: answer }));
             break;
-
           case 'answer':
-            if (peers[msg.from]) {
-              await peers[msg.from].pc.setRemoteDescription(new RTCSessionDescription(msg.sdp));
-            }
+            if (peers[msg.from]) await peers[msg.from].pc.setRemoteDescription(new RTCSessionDescription(msg.sdp));
             break;
-
           case 'ice-candidate':
-            if (peers[msg.from]) {
-              await peers[msg.from].pc.addIceCandidate(new RTCIceCandidate(msg.candidate));
-            }
+            if (peers[msg.from]) await peers[msg.from].pc.addIceCandidate(new RTCIceCandidate(msg.candidate));
             break;
-
           case 'peer-left':
             removePeer(msg.peerId);
             break;
@@ -378,42 +1711,66 @@
       };
 
       ws.onclose = () => {
+        setNetworkState('stateReconnecting', 'medium');
         setTimeout(() => {
           if (currentRoom) connectWebSocket(currentRoom);
         }, 2000);
       };
     }
 
-    // --- WebRTC ---
     async function createPeerConnection(peerId, initiator) {
       const pc = new RTCPeerConnection(RTC_CONFIG);
-
-      localStream.getTracks().forEach((track) => {
-        pc.addTrack(track, localStream);
-      });
+      const audioTrack = localStream?.getAudioTracks()?.[0];
+      if (audioTrack) {
+        pc.addTrack(audioTrack, localStream);
+      }
+      const activeVideoTrack = getActiveVideoTrack();
+      if (activeVideoTrack) {
+        const streamRef = screenSharing && screenStream ? screenStream : localStream;
+        pc.addTrack(activeVideoTrack, streamRef);
+      }
 
       pc.onicecandidate = (e) => {
-        if (e.candidate) {
+        if (e.candidate && ws && ws.readyState === WebSocket.OPEN) {
           ws.send(JSON.stringify({ type: 'ice-candidate', target: peerId, candidate: e.candidate }));
         }
       };
 
+      pc.oniceconnectionstatechange = () => {
+        if (pc.iceConnectionState === 'disconnected') setNetworkState('stateRecovering', 'medium');
+        if (pc.iceConnectionState === 'disconnected') {
+          if (disconnectedIceTimers[peerId]) clearTimeout(disconnectedIceTimers[peerId]);
+          disconnectedIceTimers[peerId] = setTimeout(() => {
+            if (!peers[peerId]) return;
+            const state = peers[peerId].pc.iceConnectionState;
+            if (state === 'disconnected' || state === 'failed') {
+              restartIceForPeer(peerId);
+            }
+          }, ICE_RESTART_DELAY_MS);
+        }
+        if (pc.iceConnectionState === 'failed') restartIceForPeer(peerId);
+        if (pc.iceConnectionState === 'connected' || pc.iceConnectionState === 'completed') {
+          if (disconnectedIceTimers[peerId]) {
+            clearTimeout(disconnectedIceTimers[peerId]);
+            delete disconnectedIceTimers[peerId];
+          }
+        }
+      };
+
       pc.ontrack = (e) => {
+        markMediaProgress();
         let wrapper = document.getElementById(`video-${peerId}`);
         if (!wrapper) {
           wrapper = document.createElement('div');
           wrapper.className = 'video-wrapper';
           wrapper.id = `video-${peerId}`;
-
           const video = document.createElement('video');
           video.autoplay = true;
           video.playsInline = true;
           video.srcObject = e.streams[0];
-
           const label = document.createElement('div');
           label.className = 'video-label';
           label.textContent = peerId.substring(0, 6);
-
           wrapper.appendChild(video);
           wrapper.appendChild(label);
           $('videosGrid').appendChild(wrapper);
@@ -422,54 +1779,235 @@
       };
 
       pc.onconnectionstatechange = () => {
-        if (pc.connectionState === 'disconnected' || pc.connectionState === 'failed') {
+        if (pc.connectionState === 'disconnected' || pc.connectionState === 'failed' || pc.connectionState === 'closed') {
           removePeer(peerId);
         }
       };
 
       peers[peerId] = { pc };
+      await tuneAudioSender(peerId);
+      await applyQualityPolicy();
 
       if (initiator) {
         const offer = await pc.createOffer(SDP_CONSTRAINTS);
+        offer.sdp = preferOpus(offer.sdp);
         await pc.setLocalDescription(offer);
         ws.send(JSON.stringify({ type: 'offer', target: peerId, sdp: offer }));
       }
     }
 
     function removePeer(peerId) {
+      if (disconnectedIceTimers[peerId]) {
+        clearTimeout(disconnectedIceTimers[peerId]);
+        delete disconnectedIceTimers[peerId];
+      }
       if (peers[peerId]) {
         peers[peerId].pc.close();
         delete peers[peerId];
       }
+      delete peerInboundSnapshots[peerId];
       const el = document.getElementById(`video-${peerId}`);
       if (el) el.remove();
       updateGrid();
+      applyQualityPolicy();
     }
 
     function updateGrid() {
       const count = $('videosGrid').children.length;
       const grid = $('videosGrid');
       grid.className = 'videos';
+      for (const wrapper of grid.children) {
+        wrapper.classList.remove('local-pip', 'remote-main');
+        // Clear leftover drag positioning so swap layout stays deterministic.
+        wrapper.style.left = '';
+        wrapper.style.top = '';
+        wrapper.style.right = '';
+        wrapper.style.bottom = '';
+      }
       if (count <= 1) grid.classList.add('grid-1');
       else if (count === 2) grid.classList.add('grid-2');
       else if (count <= 4) grid.classList.add('grid-4');
       else grid.classList.add('grid-6');
+
+      if (IS_MOBILE && count === 1) {
+        grid.classList.add('local-only');
+      }
+
+      // On mobile 1:1 calls: show remote full-screen and local as PiP in corner.
+      if (IS_MOBILE && count === 2) {
+        const local = $('localVideoWrapper');
+        const remote = Array.from(grid.children).find((el) => el.id !== 'localVideoWrapper');
+        if (local && remote) {
+          grid.classList.add('pip-layout');
+          if (pipSwapped) {
+            local.classList.add('remote-main');
+            remote.classList.add('local-pip');
+          } else {
+            remote.classList.add('remote-main');
+            local.classList.add('local-pip');
+          }
+        }
+      } else if (IS_MOBILE) {
+        pipSwapped = false;
+        pipDragActive = false;
+        pipDragMoved = false;
+        pipDragTarget = null;
+      }
     }
 
-    // --- Controls ---
-    $('toggleMic').onclick = () => {
+    async function startScreenShare() {
+      try {
+        screenStream = await navigator.mediaDevices.getDisplayMedia({
+          video: { frameRate: { ideal: 30, max: 30 } },
+          audio: false,
+        });
+      } catch {
+        return;
+      }
+
+      screenSharing = true;
+      syncControlStateUI();
+      $('localVideoWrapper').classList.add('screen-share');
+      $('localVideo').srcObject = screenStream;
+      updateLocalMirror();
+      const screenTrack = screenStream.getVideoTracks()[0];
+      for (const peerId of Object.keys(peers)) {
+        const sender = peers[peerId].pc.getSenders().find((s) => s.track?.kind === 'video' || s.track === null);
+        if (sender) {
+          try {
+            await sender.replaceTrack(screenTrack);
+            await applyVideoSenderParams(peerId);
+          } catch {}
+        }
+      }
+      screenTrack.onended = () => stopScreenShare();
+      renderQualityTag();
+    }
+
+    async function stopScreenShare() {
+      if (!screenSharing) return;
+      screenSharing = false;
+      syncControlStateUI();
+      $('localVideoWrapper').classList.remove('screen-share');
+      if (screenStream) {
+        screenStream.getTracks().forEach((t) => t.stop());
+        screenStream = null;
+      }
+      $('localVideo').srcObject = localStream;
+      updateLocalMirror();
+      await applyQualityPolicy();
+    }
+
+    function toggleMicState() {
       micEnabled = !micEnabled;
       localStream.getAudioTracks().forEach((t) => (t.enabled = micEnabled));
-      $('toggleMic').className = `ctrl-btn ${micEnabled ? 'on' : 'off'}`;
+      syncControlStateUI();
+    }
+
+    $('toggleMic').onclick = () => {
+      toggleMicState();
     };
 
-    $('toggleCam').onclick = () => {
+    $('toggleCam').onclick = async () => {
       camEnabled = !camEnabled;
       localStream.getVideoTracks().forEach((t) => (t.enabled = camEnabled));
-      $('toggleCam').className = `ctrl-btn ${camEnabled ? 'on' : 'off'}`;
+      syncControlStateUI();
+      await applyQualityPolicy();
     };
 
-    $('hangupBtn').onclick = () => {
+    $('toggleScreen').onclick = () => {
+      if (screenSharing) stopScreenShare();
+      else startScreenShare();
+    };
+
+    function closeAllDropdowns() {
+      document.querySelectorAll('.device-select-overlay').forEach((d) => d.classList.remove('open'));
+    }
+
+    function buildDropdown(dropdownEl, selectEl, onPick) {
+      dropdownEl.innerHTML = '';
+      for (const opt of selectEl.options) {
+        const div = document.createElement('div');
+        div.className = 'device-option' + (opt.value === selectEl.value ? ' selected' : '');
+        div.textContent = opt.textContent;
+        div.onclick = (e) => {
+          e.stopPropagation();
+          selectEl.value = opt.value;
+          closeAllDropdowns();
+          onPick(opt.value);
+        };
+        dropdownEl.appendChild(div);
+      }
+    }
+
+    async function pickMic(deviceId) {
+      if (!currentRoom) return;
+      selectedMicId = deviceId;
+      try {
+        const micStream = await navigator.mediaDevices.getUserMedia({
+          audio: { deviceId: { exact: deviceId }, echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+        });
+        const newTrack = micStream.getAudioTracks()[0];
+        const oldTrack = localStream.getAudioTracks()[0];
+        if (oldTrack) { localStream.removeTrack(oldTrack); oldTrack.stop(); }
+        localStream.addTrack(newTrack);
+        newTrack.enabled = micEnabled;
+        for (const peer of Object.values(peers)) {
+          const sender = peer.pc.getSenders().find((s) => s.track?.kind === 'audio');
+          if (sender) await sender.replaceTrack(newTrack);
+        }
+      } catch {}
+    }
+
+    async function pickCam(deviceId) {
+      if (!currentRoom) return;
+      selectedCameraId = deviceId;
+      try {
+        const camStream = await navigator.mediaDevices.getUserMedia({
+          video: { ...(IS_MOBILE ? MOBILE_VIDEO_CONSTRAINTS : DESKTOP_VIDEO_CONSTRAINTS), deviceId: { exact: deviceId } },
+        });
+        const newTrack = camStream.getVideoTracks()[0];
+        const oldTrack = localStream.getVideoTracks()[0];
+        if (oldTrack) { localStream.removeTrack(oldTrack); oldTrack.stop(); }
+        localStream.addTrack(newTrack);
+        newTrack.enabled = camEnabled;
+        $('localVideo').srcObject = localStream;
+        updateLocalMirror();
+        for (const peer of Object.values(peers)) {
+          const sender = peer.pc.getSenders().find((s) => s.track?.kind === 'video');
+          if (sender) await sender.replaceTrack(newTrack);
+        }
+      } catch {}
+    }
+
+    $('cycleMicBtn').onclick = (e) => {
+      e.stopPropagation();
+      const dropdown = $('micDropdown');
+      const wasOpen = dropdown.classList.contains('open');
+      closeAllDropdowns();
+      if (wasOpen) return;
+      buildDropdown(dropdown, $('micSelect'), pickMic);
+      dropdown.classList.add('open');
+    };
+
+    $('cycleCamBtn').onclick = (e) => {
+      e.stopPropagation();
+      const dropdown = $('camDropdown');
+      const wasOpen = dropdown.classList.contains('open');
+      closeAllDropdowns();
+      if (wasOpen) return;
+      buildDropdown(dropdown, $('cameraSelect'), pickCam);
+      dropdown.classList.add('open');
+    };
+
+    document.addEventListener('click', () => closeAllDropdowns());
+
+    $('hangupBtn').onclick = async () => {
+      if (screenSharing) await stopScreenShare();
+      for (const peerId of Object.keys(disconnectedIceTimers)) {
+        clearTimeout(disconnectedIceTimers[peerId]);
+        delete disconnectedIceTimers[peerId];
+      }
       for (const id of Object.keys(peers)) removePeer(id);
       if (localStream) {
         localStream.getTracks().forEach((t) => t.stop());
@@ -479,31 +2017,26 @@
         ws.close();
         ws = null;
       }
+      stopStatsLoop();
+      stopFlowWatchdog();
       currentRoom = null;
+      backgroundAudioMode = false;
+      pipSwapped = false;
+      qualityStage = 0;
+      stableLoops = 0;
+      unstableLoops = 0;
+      history.replaceState(null, '', location.pathname);
 
       document.querySelectorAll('.video-wrapper:not(#localVideoWrapper)').forEach((el) => el.remove());
       $('localVideo').srcObject = null;
       $('callView').classList.remove('active');
       $('landing').classList.remove('hidden');
+      $('qualityDisplay').textContent = '';
+      $('latencyDisplay').textContent = '';
+      $('networkStateDisplay').textContent = '';
       updateGrid();
     };
 
-    // --- Latency Monitor ---
-    setInterval(async () => {
-      for (const [id, peer] of Object.entries(peers)) {
-        try {
-          const stats = await peer.pc.getStats();
-          stats.forEach((report) => {
-            if (report.type === 'candidate-pair' && report.state === 'succeeded') {
-              const rtt = report.currentRoundTripTime;
-              if (rtt !== undefined) {
-                $('latencyDisplay').textContent = `RTT: ${Math.round(rtt * 1000)} ms`;
-              }
-            }
-          });
-        } catch {}
-      }
-    }, 2000);
   </script>
 </body>
 </html>
